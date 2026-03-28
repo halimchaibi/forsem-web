@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FORSEM | Documents</title>
+  <meta name="description" content="Catalogue complet des documents FORSEM disponibles sur le site refactorise." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <div class="brand">
+        <img src="images/cggcgfhf2.jpg" alt="Logo FORSEM" />
+        <div>
+          <p class="brand-title"><strong>FORSEM</strong></p>
+          <p class="brand-sub">Forum de Solidarité Euro-Méditerranéenne</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="about.html">Qui sommes-nous ?</a>
+        <a href="agenda.html">Agenda</a>
+        <a class="active" href="documents.html">Documents</a>
+        <a href="videos.html">Vidéos</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="card">
+        <h1>Documents FORSEM</h1>
+        <p>Catalogue complet des fichiers historiques importes depuis le site existant.</p>
+        <p><strong id="doc-count">Chargement des documents...</strong></p>
+        <ul id="doc-list" class="list"></ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>FORSEM - Archives documentaires.</p>
+    </div>
+  </footer>
+
+  <script>
+    fetch("pdf/files.txt")
+      .then((res) => res.text())
+      .then((text) => {
+        const files = text.split("\n").map((x) => x.trim()).filter(Boolean);
+        const list = document.getElementById("doc-list");
+        const count = document.getElementById("doc-count");
+        count.textContent = `${files.length} documents disponibles`;
+        files.forEach((name) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = `pdf/${encodeURIComponent(name)}`;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = name;
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+      })
+      .catch(() => {
+        document.getElementById("doc-count").textContent = "Impossible de charger la liste des documents.";
+      });
+  </script>
+</body>
+</html>

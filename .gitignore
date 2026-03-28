@@ -1,0 +1,28 @@
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Editor
+.vscode
+.idea
+*.sublime-workspace
+
+# Node (if used)
+node_modules/
+npm-debug.log
+
+# Build & Dist
+dist/
+build/
+*.min.js
+*.min.css
+
+# Large files (over 100MB)
+pdf/conf_Addi_Lahouari_20171122.pdf
+
+# Environment
+.env
+.env.local
